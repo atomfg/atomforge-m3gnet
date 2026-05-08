@@ -12,7 +12,7 @@ class M3GNetEnvironmentFactory(EnvironmentFactory[M3GNet]):
 
     def build(self, spec: M3GNet) -> EnvironmentSpec:
         return EnvironmentSpec(
-            name=spec.kind,
+            name="atomforge-m3gnet-env",
             python="3.10",
             requirements=REQUIREMENTS,
         )
