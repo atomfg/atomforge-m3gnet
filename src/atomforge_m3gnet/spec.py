@@ -6,4 +6,5 @@ from atomforge_m3gnet.definitions import model_kind
 
 
 class M3GNet(ModelSpec):
+    environment_profile: Literal["tested"] = "tested"
     kind: Literal["m3gnet"] = model_kind

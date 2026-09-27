@@ -27,6 +27,6 @@ M3GNetMetadata = ModelMetadata(
 REQUIREMENTS = [
     "m3gnet==0.2.4",
     "ase==3.22.1",
-    "tensorflow>=2.13,<2.16",
-    "keras<3",
+    "tensorflow==2.15.1",
+    "keras==2.15.0",
 ]
