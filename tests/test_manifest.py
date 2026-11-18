@@ -1,27 +1,16 @@
 from pathlib import Path
-import sys
 
 from atomforge_core.resources.resource_models import ExecutionResources
 from atomforge_testing import (
-    ModelEnvironmentContract,
-    ModelEnvironmentResolutionContract,
     ModelManifestCase,
-    ModelManifestContract,
-    ModelManifestSymbolContract,
-    ModelRegistryContract,
-    ModelSinglePointRuntimeContract,
-    ModelSpecContract,
+    ModelPluginContract,
     structures,
 )
 
-PLUGIN_SRC = Path(__file__).resolve().parents[1] / "src"
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
 
-if str(PLUGIN_SRC) not in sys.path:
-    sys.path.insert(0, str(PLUGIN_SRC))
-
-from atomforge_m3gnet.manifest import m3gnet_manifest  # noqa: E402
-from atomforge_m3gnet.spec import M3GNet  # noqa: E402
+from atomforge_m3gnet.manifest import m3gnet_manifest
+from atomforge_m3gnet.spec import M3GNet
 
 RUNTIME_RESOURCES = ExecutionResources(accelerator="cpu", precision="f32")
 
@@ -30,15 +19,7 @@ def m3gnet_spec_factory(model_cls):
     return model_cls()
 
 
-class TestM3GNetManifest(
-    ModelManifestContract,
-    ModelManifestSymbolContract,
-    ModelSpecContract,
-    ModelRegistryContract,
-    ModelEnvironmentContract,
-    ModelEnvironmentResolutionContract,
-    ModelSinglePointRuntimeContract,
-):
+class TestM3GNetManifest(ModelPluginContract):
     manifest_case = ModelManifestCase(
         manifest=m3gnet_manifest,
         entry_point_name="m3gnet",
