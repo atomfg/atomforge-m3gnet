@@ -19,10 +19,15 @@ class M3GNetExecutor(ModelExecutor[M3GNet]):
         return Atoms(**structure.to_ase_dict())
 
     def compute(self, structure: StructureData, properties) -> ModelResult:
+        import numpy as np
+
         atoms = self.convert_structure(structure)
         graph = self.potential.graph_converter(atoms, None)
         graph_list = graph.as_tf().as_list()
         results = self.potential.get_efs_tensor(graph_list, include_stresses=False)
-        energy = results[0].numpy().ravel()[0]
-        forces = results[1].numpy()
+
+        # ModelResult holds a float energy and float64 arrays whatever dtype
+        # the model ran in; np.array copies, so the result owns its memory.
+        energy = float(results[0].numpy().ravel()[0])
+        forces = np.array(results[1].numpy(), dtype=np.float64)
         return ModelResult(energy=energy, forces=forces)
