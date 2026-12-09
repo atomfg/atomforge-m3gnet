@@ -3,6 +3,7 @@ from pathlib import Path
 from atomforge_core.resources.resource_models import ExecutionResources
 from atomforge_testing import (
     ModelManifestCase,
+    ModelPhysics,
     ModelPluginContract,
     structures,
 )
@@ -29,6 +30,15 @@ class TestM3GNetManifest(ModelPluginContract):
         model_spec_factory=m3gnet_spec_factory,
         runtime_structure=structures.periodic_bulk(),
         runtime_exec_resources=RUNTIME_RESOURCES,
+        # Forces and stress are gradients of the energy (a GradientTape in
+        # m3gnet's Potential.get_efs_tensor), and the model sees only
+        # distances and three-body angles (arXiv:2202.02450). These are the
+        # defaults, stated so that a reader sees the claim.
+        physics=ModelPhysics(
+            conservative_forces=True,
+            translation_invariant=True,
+            rotation_invariant=True,
+        ),
     )
 
 
