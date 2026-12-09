@@ -9,4 +9,5 @@ m3gnet_manifest = ModelManifest(
     resource_capabilities="atomforge_m3gnet.definitions:M3GNetResourceCapabilities",
     metadata="atomforge_m3gnet.definitions:M3GNetMetadata",
     distribution=["atomforge_m3gnet"],
+    variant_info="atomforge_m3gnet.definitions:m3gnet_variant_info",
 )
